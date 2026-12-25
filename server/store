@@ -8,6 +8,7 @@ type Client= {
   email: string;
 }
 /**
+ * Create a model
  * Create
  * Read
  * Update

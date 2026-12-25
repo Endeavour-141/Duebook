@@ -4,13 +4,14 @@ import clientRoutes from "./routes/client.js"
 import authRoutes from "./routes/auth.js"
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/auth.js";
+import invoiceRoutes from "./routes/invoice.js";
 
 const app = express();
 app.use(express.json());
 app.use(cookieParser())
 app.use("/api/auth", authRoutes)
 app.use("/api/clients", requireAuth, clientRoutes)    
-
+app.use("/api/invoices", requireAuth, invoiceRoutes)
 
 
 //signing up a new user
