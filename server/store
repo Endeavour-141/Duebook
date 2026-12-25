@@ -1,0 +1,102 @@
+import express from "express";
+import mongoose from "mongoose"
+import { clientModel } from "./models/clients.js";
+
+type Client= {
+  id: number;
+  name: string;
+  email: string;
+}
+/**
+ * Create
+ * Read
+ * Update
+ * Delete
+ * Validation
+ * Authorizarion
+ * JWT 
+ * Middleware
+ */
+
+const app = express();
+app.use(express.json());
+
+const clients: Client[] = [
+  { id: 1, name: "John Doe", email: "john.doe@example.com" },
+  { id: 2, name: "Jane Smith", email: "jane.smith@example.com" }
+];
+
+app.get("/api/clients", async(req, res) => {
+    const allClients = await clientModel.find()
+    res.json(allClients)
+})
+
+app.post("/api/clients", (req, res) => {
+    const name = req.body?.name
+    const email = req.body?.email
+
+    if(!name || !email){
+        res.status(400).json({error:"Name and Email are required"})
+        return
+    }
+    const newClient : Client = {
+        id: clients.length + 1,
+        name: name,
+        email: email
+    }
+
+    clients.push(newClient)
+    res.status(201).json(newClient)
+})
+
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
+}) 
+
+app.get("/api/clients", (req, res) => {
+  res.json(clients);
+})
+
+app.get("/api/clients/:id", (req, res)=>{
+    const clientId = Number(req.params.id);
+    const client = clients.find((c) => c.id === clientId)
+    if(!client){
+        res.status(404).json({error: "Clients Id does not exist"})
+        return;
+    }
+    res.json(client)
+})
+app.patch("/api/clients/:id", (req, res) => {
+    const clientId = Number(req.params.id)
+    const client = clients.find((c) => c.id === clientId)
+
+    if(!client){
+        res.status(404).json({error: "Client not found"})
+        return
+    }
+    if(req.body?.name) client.name = req.body.name
+    if(req.body?.email) client.email = req.body.email
+    res.json(client)
+})
+
+app.delete("/api/clients/:id", (req, res)=>{
+    const clientIndex= clients.findIndex((c)=> c.id === Number(req.params.id))
+
+    if(clientIndex == -1){
+        res.status(404).json({error: "Client not found"})
+        return
+    }
+
+
+    clients.splice(clientIndex, 1)
+    res.json(clients)
+})
+
+await mongoose.connect(process.env.MONGODB_URI!);
+console.log("MongoDB is connected")
+
+app.listen(4000, () => {
+  console.log("Server is running on port 4000");
+}) 
+
+
