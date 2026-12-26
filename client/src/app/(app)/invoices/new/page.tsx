@@ -75,11 +75,11 @@ export default function NewInvoicePage() {
   }
 
   return (
-    <main className="p-10">
+    <main className="p-4 md:p-10">
       <h1 className="text-3xl font-bold font-heading">New invoice</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 flex w-full  flex-wrap gap-4 rounded-xl border border-slate-200 bg-white p-6">
-        <label className="flex flex-[2] flex-col gap-2">
+        <label className="flex min-w-[220px] flex-[2] flex-col gap-2">
           <span className="text-sm">Client</span>
           <select value={clientId} onChange={(e) => setClientId(e.target.value)} className={inputStyle}>
             <option value="">Choose a client</option>
@@ -89,7 +89,7 @@ export default function NewInvoicePage() {
           </select>
         </label>
 
-        <label className="flex flex-1 flex-col gap-2">
+        <label className="flex min-w-[140px] flex-1 flex-col gap-2">
           <span className="text-sm">Invoice number</span>
           <input value={number} onChange={(e) => setNumber(e.target.value)} className={inputStyle} />
         </label>

@@ -3,11 +3,12 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { userModel } from "../models/user.js";
 import { signUpSchema, loginSchema } from "../validation/auth.js";
+import { loginLimiter, signupLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 
 // your two routes go here
-router.post("/signup", async (req, res) => {
+router.post("/signup", signupLimiter, async (req, res) => {
     const result = signUpSchema.safeParse(req.body)
     if(!result.success){
         res.status(400).json({error: result.error.issues[0]?.message})
@@ -29,7 +30,7 @@ router.post("/signup", async (req, res) => {
 })
 
 //login a user
-router.post("/login", async (req, res) => {
+router.post("/login", loginLimiter, async (req, res) => {
     const result = loginSchema.safeParse(req.body)
     if(!result.success){
         res.status(400).json({error: result.error.issues[0].message})

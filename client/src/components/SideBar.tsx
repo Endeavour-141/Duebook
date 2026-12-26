@@ -18,18 +18,18 @@ export default function Sidebar() {
   }
 
   return (
-    <nav className="flex flex-col gap-2 bg-[#10261e] p-4 md:w-56">
-      <p className="px-3 py-4 text-2xl font-bold text-white font-heading">Paidly</p>
+    <nav className="flex flex-row flex-wrap gap-1 bg-[#10261e] p-3 text-sm md:w-56 md:flex-col md:flex-nowrap md:gap-2 md:p-4 md:text-base">
+      <p className="w-full px-3 py-1 md:py-4 text-2xl font-bold text-white font-heading">Paidly</p>
       {links.map((link) => (
         <Link
           key={link.href}
           href={link.href}
-          className={`rounded-lg p-3 hover:bg-[#1f4a3a] ${pathname.startsWith(link.href) ? "bg-[#1f4a3a] font-semibold text-white" : "text-[#b9d0c6]"}`}
+          className={`rounded-lg px-2.5 py-3 md:p-3 hover:bg-[#1f4a3a] ${pathname.startsWith(link.href) ? "bg-[#1f4a3a] font-semibold text-white" : "text-[#b9d0c6]"}`}
         >
           {link.label}
         </Link>
       ))}
-      <button type="button" onClick={logOut} className="rounded-lg p-3 text-left text-[#b9d0c6] hover:bg-[#1f4a3a]">
+      <button type="button" onClick={logOut} className="rounded-lg px-2.5 py-3 md:p-3 text-left text-[#b9d0c6] hover:bg-[#1f4a3a]">
         Log out
       </button>
     </nav>

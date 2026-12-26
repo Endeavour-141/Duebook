@@ -22,6 +22,13 @@ router.post("/", async (req, res) => {
     return;
   }
 
+  // each of my invoices needs its own number
+  const duplicate = await invoiceModel.exists({ userId: res.locals.userId, number: result.data.number });
+  if (duplicate) {
+    res.status(409).json({ error: "You already have an invoice with this number" });
+    return;
+  }
+
   const invoice = await invoiceModel.create({ ...result.data, userId: res.locals.userId });
   res.status(201).json(invoice);
 });

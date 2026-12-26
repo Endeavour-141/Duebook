@@ -10,3 +10,28 @@ body {
   color: #14211c;
   font-family: var(--font-sans);
 }
+
+/* buttons and links */
+@layer base {
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  button:hover,
+  a[class*="rounded-lg"]:hover {
+    filter: brightness(0.92);
+  }
+
+  button:active,
+  a[class*="rounded-lg"]:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    a {
+      transition: filter 0.2s, background-color 0.2s, color 0.2s, transform 0.1s;
+    }
+  }
+}

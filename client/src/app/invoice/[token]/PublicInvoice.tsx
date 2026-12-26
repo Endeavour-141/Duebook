@@ -60,7 +60,7 @@ export default function PublicInvoice() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="w-full text-left [&_td:not(:first-child)]:whitespace-nowrap [&_td:not(:first-child)]:pl-3 [&_th:not(:first-child)]:pl-3">
             <thead>
               <tr className="text-sm text-slate-500">
                 <th className="pb-3">Item</th>

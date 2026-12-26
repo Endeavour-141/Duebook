@@ -35,7 +35,7 @@ export default function DashboardPage() {
   const attention = [...owed].sort((a, b) => a.dueDate.localeCompare(b.dueDate))
 
   return (
-    <main className="flex flex-col gap-6 p-10">
+    <main className="flex flex-col gap-6 p-4 md:p-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold font-heading">Dashboard</h1>
         <Link href="/invoices/new" className="rounded-lg bg-[#0f6b4f] px-5 py-3 font-semibold text-white">New invoice</Link>
@@ -63,7 +63,7 @@ export default function DashboardPage() {
         {attention.length === 0 ? (
           <p className="text-slate-500">Nothing is waiting to be paid.</p>
         ) : (
-          <table className="w-full text-left">
+          <table className="w-full whitespace-nowrap text-left [&_td:not(:last-child)]:pr-5 [&_th:not(:last-child)]:pr-5">
             <thead>
               <tr className="text-sm text-slate-500">
                 <th className="pb-3">Invoice</th>

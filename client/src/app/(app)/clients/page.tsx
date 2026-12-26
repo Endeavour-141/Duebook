@@ -69,7 +69,7 @@ export default function ClientsPage() {
     }
 
   return (
-    <main className="p-10">
+    <main className="p-4 md:p-10">
       <h1 className="text-3xl font-bold font-heading">Clients</h1>
       <form onSubmit={addClient} className="mt-6 flex flex-wrap items-end gap-4 rounded-xl border border-slate-200 bg-white p-6">
         <label className="flex flex-1 flex-col gap-2">
@@ -84,7 +84,7 @@ export default function ClientsPage() {
     </form>
       {message && <p role="alert" className="mt-4">{message}</p>}
     <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white p-6">
-    <table className="w-full text-left">
+    <table className="w-full whitespace-nowrap text-left [&_td:not(:last-child)]:pr-5 [&_th:not(:last-child)]:pr-5">
         <thead>
         <tr className="text-sm text-slate-500">
             <th className="pb-3">Name</th>
