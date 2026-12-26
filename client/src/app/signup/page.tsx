@@ -7,7 +7,7 @@ export default function SignupPage() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [message, setMessage] = useState("")
-    const [name, setName] = useState(" ")
+    const [name, setName] = useState("")
     const router = useRouter()
 
 
@@ -49,7 +49,7 @@ export default function SignupPage() {
           <h1 className="text-3xl font-bold font-heading">Sign up</h1>
           <label className="flex flex-col gap-2">
             <span className="text-sm">Name</span>
-            <input type="name" 
+            <input type="text" 
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="border border-slate-300 bg-white rounded-lg px-3 py-2.5" />

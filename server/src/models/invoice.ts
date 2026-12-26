@@ -17,6 +17,7 @@ const invoiceSchema = new Schema(
     items: { type: [itemSchema], required: true },
     dueDate: { type: Date, required: true },
     status: { type: String, enum: ["draft", "sent", "paid"], default: "draft" },
+    shareToken: { type: String, unique: true, sparse: true },
   },
   { timestamps: true }
 );

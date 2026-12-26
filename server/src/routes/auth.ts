@@ -54,4 +54,9 @@ router.post("/login", async (req, res) => {
     res.json({ id: user._id, name: user.name, email: user.email });
 
 })
+router.post("/logout", (req, res) => {
+    res.clearCookie("token")
+    res.status(204).send()
+})
+
 export default router;

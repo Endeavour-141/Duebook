@@ -5,11 +5,13 @@ import authRoutes from "./routes/auth.js"
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/auth.js";
 import invoiceRoutes from "./routes/invoice.js";
+import publicRoutes from "./routes/public.js";
 
 const app = express();
 app.use(express.json());
 app.use(cookieParser())
 app.use("/api/auth", authRoutes)
+app.use("/api/public", publicRoutes)
 app.use("/api/clients", requireAuth, clientRoutes)    
 app.use("/api/invoices", requireAuth, invoiceRoutes)
 

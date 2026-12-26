@@ -4,7 +4,7 @@ import { clientModel } from "../models/clients.js";
 import { invoiceSchema } from "../validation/invoice.js";
 import { z } from "zod";
 import mongoose from "mongoose";
-import { error } from "node:console";
+import { randomBytes } from "node:crypto";
 
 const router = Router();
 
@@ -64,5 +64,29 @@ router.patch("/:id/status", async (req, res) => {
 
   res.json(invoice);
 })
+
+// make (or reuse) the public link for one of my invoices
+router.post("/:id/share", async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    res.status(400).json({ error: "No Valid Invoice ID" });
+    return;
+  }
+
+  const invoice = await invoiceModel.findOne({ _id: req.params.id, userId: res.locals.userId });
+  if (!invoice) {
+    res.status(404).json({ error: "Invoice not found" });
+    return;
+  }
+  if (invoice.status === "draft") {
+    res.status(400).json({ error: "Mark the invoice as sent before sharing it" });
+    return;
+  }
+
+  if (!invoice.shareToken) {
+    invoice.shareToken = randomBytes(24).toString("hex");
+    await invoice.save();
+  }
+  res.json({ token: invoice.shareToken });
+});
 
 export default router;

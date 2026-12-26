@@ -1,28 +1,8 @@
 "use client"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-
-type Invoice = {
-  _id: string
-  number: string
-  clientId: { name: string } | null
-  dueDate: string
-  status: "draft" | "sent" | "paid"
-  total: number
-}
-
-const badgeColors: Record<string, string> = {
-  draft: "bg-slate-200 text-slate-700",
-  sent: "bg-blue-100 text-blue-800",
-  paid: "bg-green-100 text-green-800",
-  overdue: "bg-orange-100 text-orange-800",
-}
-
-function getStatus(invoice: Invoice) {
-  const today = new Date().toISOString().slice(0, 10)
-  const isLate = invoice.status === "sent" && invoice.dueDate.slice(0, 10) < today
-  return isLate ? "overdue" : invoice.status
-}
+import Link from "next/link"
+import { Invoice, badgeColors, formatDate, getStatus, money } from "@/lib/invoices"
 
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([])
@@ -73,11 +53,37 @@ export default function InvoicesPage() {
     setMessage("Could not reach the server")
   }
 }
+  async function copyLink(id: string) {
+    setMessage("")
+
+    try {
+      const res = await fetch(`/api/invoices/${id}/share`, { method: "POST" })
+      const data = await res.json()
+
+      if (!res.ok) {
+        setMessage(data.error)
+        return
+      }
+
+      const link = `${window.location.origin}/invoice/${data.token}`
+      try {
+        await navigator.clipboard.writeText(link)
+        setMessage("Link copied")
+      } catch {
+        setMessage(link)
+      }
+    } catch {
+      setMessage("Could not reach the server")
+    }
+  }
+
   return (
     <main className="p-10">
-      <h1 className="text-3xl font-bold font-heading">Invoices</h1>
-      <p>You have {invoices.length} invoices</p>
-      {message && <p role="alert">{message}</p>}
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold font-heading">Invoices</h1>
+        <Link href="/invoices/new" className="rounded-lg bg-[#0f6b4f] px-5 py-3 font-semibold text-white">New invoice</Link>
+      </header>
+      {message && <p role="status" className="mt-4 break-all">{message}</p>}
       <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white p-6">
   <table className="w-full text-left">
     <thead>
@@ -95,14 +101,19 @@ export default function InvoicesPage() {
         <tr key={invoice._id} className="border-t border-slate-200">
           <td className="py-4 font-semibold">{invoice.number}</td>
           <td className="py-4">{invoice.clientId?.name}</td>
-          <td className="py-4">{new Date(invoice.dueDate).toLocaleDateString("en-GB")}</td>
+          <td className="py-4">{formatDate(invoice.dueDate)}</td>
           <td className="py-4">
             <span className={`rounded-full px-3 py-1 text-sm font-semibold ${badgeColors[getStatus(invoice)]}`}>
                 {getStatus(invoice)}
             </span>
           </td>
-          <td className="py-4 text-right">£{(invoice.total / 100).toFixed(2)}</td>
-          <td className="py-4 pl-4 text-right">
+          <td className="py-4 text-right">{money(invoice.total)}</td>
+          <td className="py-4 pl-4 text-right whitespace-nowrap">
+  {invoice.status !== "draft" && (
+    <button type="button" onClick={() => copyLink(invoice._id)} className="mr-2 rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      Copy link
+    </button>
+  )}
   {invoice.status !== "paid" && (
     <button
       type="button"

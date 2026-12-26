@@ -2,6 +2,8 @@
 import {useRouter} from "next/navigation"
 import { useState, useEffect, SyntheticEvent} from "react"
 
+import { Invoice, addUp, money } from "@/lib/invoices"
+
 type Client = {
     _id: string;
     name: string;
@@ -9,6 +11,7 @@ type Client = {
 }
 export default function ClientsPage() {
     const [clients, setClients] = useState<Client[]>([])
+    const [invoices, setInvoices] = useState<Invoice[]>([])
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [message, setMessage] = useState("")
@@ -26,7 +29,10 @@ export default function ClientsPage() {
                     setMessage("Failed to load clients.")
                     return
                 }
-                setClients(await res.json())  
+                setClients(await res.json())
+
+                const invoiceRes = await fetch("/api/invoices")
+                if(invoiceRes.ok) setInvoices(await invoiceRes.json())
             } catch(error) {
                 setMessage("Could not reach the server.")
             }
@@ -76,14 +82,15 @@ export default function ClientsPage() {
         </label>
         <button type="submit" className="bg-[#0f6b4f] text-white rounded-lg px-5 py-2.5 font-semibold">Add client</button>
     </form>
-      <p>You have {clients.length} clients</p>
-      {message && <p role="alert">{message}</p>}
+      {message && <p role="alert" className="mt-4">{message}</p>}
     <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white p-6">
     <table className="w-full text-left">
         <thead>
         <tr className="text-sm text-slate-500">
             <th className="pb-3">Name</th>
             <th className="pb-3">Email</th>
+            <th className="pb-3">Invoices</th>
+            <th className="pb-3 text-right">Owes you</th>
         </tr>
         </thead>
         <tbody>
@@ -91,6 +98,8 @@ export default function ClientsPage() {
             <tr key={client._id} className="border-t border-slate-200">
             <td className="py-4 font-semibold">{client.name}</td>
             <td className="py-4">{client.email}</td>
+            <td className="py-4">{invoices.filter((i) => i.clientId?._id === client._id).length}</td>
+            <td className="py-4 text-right">{money(addUp(invoices.filter((i) => i.clientId?._id === client._id && i.status === "sent")))}</td>
             </tr>
         ))}
         </tbody>
