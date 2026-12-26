@@ -1,9 +1,73 @@
 "use client"
+import Link from "next/link"
+import { SyntheticEvent, useState } from "react"
+import {useRouter} from "next/navigation"
 
-export default function LoginPage(){
-    return(
-        <form>
-            
+export default function LoginPage() {
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const [message, setMessage] = useState("")
+    const router = useRouter()
+
+
+    async function handleSubmit(e:SyntheticEvent) {
+        e.preventDefault()
+        setMessage("")
+
+        try{
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            })
+
+            const data = await res.json()
+            if(!res.ok){
+                setMessage(data.error || "Something went wrong.")
+                return
+            }
+            router.push("/dashboard")
+        } catch (error) {
+            setMessage("Could not reach the server.")
+        }
+    }
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row">
+      <div className="flex flex-col flex-1 gap-10 bg-[#10261e] text-white p-8 md:p-14">
+        <header className="text-2xl font-bold font-heading">Paidly</header>
+        <div className="flex flex-1 flex-col justify-center gap-4">
+          <p className="text-4xl md:text-5xl font-bold font-heading">Know who owes you, and since when.</p>
+          <p className="text-slate-300 text-lg">Clients and invoices for freelancers.</p>
+        </div>
+      </div>
+
+      <main className="flex flex-1 justify-center items-center p-6">
+        <form className="w-full max-w-sm flex flex-col gap-5" onSubmit={handleSubmit}>
+          <h1 className="text-3xl font-bold font-heading">Log in</h1>
+          <label className="flex flex-col gap-2">
+            <span className="text-sm">Email</span>
+            <input type="email" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="border border-slate-300 bg-white rounded-lg px-3 py-2.5" />
+          </label>
+          <label className="flex flex-col gap-2">
+            <span className="text-sm">Password</span>
+            <input type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="border border-slate-300 bg-white rounded-lg px-3 py-2.5" />
+          </label>
+          <button type="submit" className="bg-[#0f6b4f] rounded-lg p-3 text-white font-semibold">Log in</button>
+          {message && <p role="status" className="text-center">{message}</p>}
+
+          <p className="text-center">
+            New here? <Link href="/signup" className="text-[#0f6b4f]">Create an account</Link>
+          </p>
         </form>
-    )
+      </main>
+    </div>
+  )
 }
