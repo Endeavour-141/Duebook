@@ -1,3 +1,0 @@
-Throwaway account for testing Paidly on localhost only.
-Email: test2@example.com
-Password: Paidly-local-test-4821

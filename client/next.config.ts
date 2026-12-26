@@ -12,9 +12,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // online: set API_URL to the backend address. On your laptop it uses localhost.
   async rewrites() {
-  return [{ source: "/api/:path*", destination: "http://localhost:4000/api/:path*" }];
-},
+    const apiUrl = (process.env.API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+    return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
+  },
 };
 
 export default nextConfig;
