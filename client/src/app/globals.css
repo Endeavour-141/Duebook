@@ -35,3 +35,72 @@ body {
     }
   }
 }
+
+/* animations */
+.curtain {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* content slides up and fades in */
+  @keyframes rise {
+    from { opacity: 0; translate: 0 2rem; }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+
+  /* the green cover that swipes up on the homepage */
+  @keyframes swipe-up {
+    to { translate: 0 -100%; visibility: hidden; }
+  }
+
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: #10261e;
+    animation: swipe-up 0.7s 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  }
+
+  .curtain span {
+    animation: rise 0.5s ease-out backwards;
+  }
+
+  /* children of .stagger come in one after another; --start delays the first */
+  .stagger > * {
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--start, 0s);
+  }
+
+  .stagger > :nth-child(2) { animation-delay: calc(var(--start, 0s) + 0.1s); }
+  .stagger > :nth-child(3) { animation-delay: calc(var(--start, 0s) + 0.2s); }
+  .stagger > :nth-child(4) { animation-delay: calc(var(--start, 0s) + 0.3s); }
+  .stagger > :nth-child(n + 5) { animation-delay: calc(var(--start, 0s) + 0.4s); }
+
+  tbody tr,
+  [role="status"],
+  [role="alert"] {
+    animation: fade 0.5s ease-out backwards;
+  }
+
+  tbody tr:nth-child(2) { animation-delay: 0.08s; }
+  tbody tr:nth-child(3) { animation-delay: 0.16s; }
+  tbody tr:nth-child(4) { animation-delay: 0.24s; }
+  tbody tr:nth-child(n + 5) { animation-delay: 0.32s; }
+
+  /* cards lift when the mouse is over them */
+  .lift {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgb(16 38 30 / 0.3);
+  }
+}

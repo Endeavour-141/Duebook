@@ -70,7 +70,7 @@ export default function CreatePage() {
 
   if (done) {
     return (
-      <main className="flex flex-col gap-6 px-4 py-8">
+      <main className="stagger flex flex-col gap-6 px-4 py-8">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-3 print:hidden">
           <button type="button" onClick={() => window.print()} className="rounded-lg bg-[#0f6b4f] px-5 py-3 font-semibold text-white">
             Print or save as PDF
@@ -103,7 +103,7 @@ export default function CreatePage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl p-4 md:p-10">
+    <main className="stagger mx-auto w-full max-w-4xl p-4 md:p-10">
       <Link href="/" className="font-bold font-heading text-[#0f6b4f]">Duebook</Link>
       <h1 className="mt-4 text-3xl font-bold font-heading">Create an invoice</h1>
       <p className="mt-2 text-slate-600">No account needed. Your details are saved in this browser.</p>

@@ -27,7 +27,7 @@ export default function PublicInvoice() {
   if (!invoice) return <p className="p-10">{message}</p>
 
   return (
-    <main className="px-4 py-12">
+    <main className="stagger px-4 py-12">
       <InvoiceSheet invoice={invoice}>
         <button type="button" onClick={() => window.print()} className="self-end rounded-lg border border-slate-300 px-4 py-2 print:hidden">
           Print

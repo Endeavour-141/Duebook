@@ -78,7 +78,7 @@ export default function InvoicesPage() {
   }
 
   return (
-    <main className="p-4 md:p-10">
+    <main className="stagger p-4 md:p-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold font-heading">Invoices</h1>
         <Link href="/invoices/new" className="rounded-lg bg-[#0f6b4f] px-5 py-3 font-semibold text-white">New invoice</Link>

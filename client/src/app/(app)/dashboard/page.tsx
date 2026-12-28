@@ -35,7 +35,7 @@ export default function DashboardPage() {
   const attention = [...owed].sort((a, b) => a.dueDate.localeCompare(b.dueDate))
 
   return (
-    <main className="flex flex-col gap-6 p-4 md:p-10">
+    <main className="stagger flex flex-col gap-6 p-4 md:p-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold font-heading">Dashboard</h1>
         <Link href="/invoices/new" className="rounded-lg bg-[#0f6b4f] px-5 py-3 font-semibold text-white">New invoice</Link>
@@ -43,16 +43,16 @@ export default function DashboardPage() {
 
       {message && <p role="alert">{message}</p>}
 
-      <section className="flex flex-wrap gap-4">
-        <div className="flex-1 rounded-xl border border-slate-200 bg-white p-6">
+      <section className="stagger flex flex-wrap gap-4">
+        <div className="lift flex-1 rounded-xl border border-slate-200 bg-white p-6">
           <p className="text-slate-600">You are owed</p>
           <p className="mt-2 text-4xl font-bold font-heading">{money(addUp(owed))}</p>
         </div>
-        <div className="flex-1 rounded-xl border border-orange-200 bg-orange-50 p-6 text-orange-800">
+        <div className="lift flex-1 rounded-xl border border-orange-200 bg-orange-50 p-6 text-orange-800">
           <p>Overdue</p>
           <p className="mt-2 text-4xl font-bold font-heading">{money(addUp(overdue))}</p>
         </div>
-        <div className="flex-1 rounded-xl border border-slate-200 bg-white p-6">
+        <div className="lift flex-1 rounded-xl border border-slate-200 bg-white p-6">
           <p className="text-slate-600">Paid</p>
           <p className="mt-2 text-4xl font-bold font-heading text-[#0f6b4f]">{money(addUp(paid))}</p>
         </div>

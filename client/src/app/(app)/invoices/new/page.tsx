@@ -100,7 +100,7 @@ export default function NewInvoicePage() {
   }
 
   return (
-    <main className="p-4 md:p-10">
+    <main className="stagger p-4 md:p-10">
       <h1 className="text-3xl font-bold font-heading">New invoice</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 flex w-full  flex-wrap gap-4 rounded-xl border border-slate-200 bg-white p-6">

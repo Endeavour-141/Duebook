@@ -69,7 +69,7 @@ export default function ClientsPage() {
     }
 
   return (
-    <main className="p-4 md:p-10">
+    <main className="stagger p-4 md:p-10">
       <h1 className="text-3xl font-bold font-heading">Clients</h1>
       <form onSubmit={addClient} className="mt-6 flex flex-wrap items-end gap-4 rounded-xl border border-slate-200 bg-white p-6">
         <label className="flex flex-1 flex-col gap-2">
