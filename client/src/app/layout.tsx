@@ -13,7 +13,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Paidly",
+  title: "Duebook",
   description: "Clients and invoices for freelancers",
 };
 

@@ -19,7 +19,7 @@ export default function Sidebar() {
 
   return (
     <nav className="flex flex-row flex-wrap gap-1 bg-[#10261e] p-3 text-sm md:w-56 md:flex-col md:flex-nowrap md:gap-2 md:p-4 md:text-base">
-      <p className="w-full px-3 py-1 md:py-4 text-2xl font-bold text-white font-heading">Paidly</p>
+      <p className="w-full px-3 py-1 md:py-4 text-2xl font-bold text-white font-heading">Duebook</p>
       {links.map((link) => (
         <Link
           key={link.href}

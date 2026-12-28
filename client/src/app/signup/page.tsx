@@ -37,7 +37,7 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       <div className="flex flex-col flex-1 gap-10 bg-[#10261e] text-white p-8 md:p-14">
-        <header className="text-2xl font-bold font-heading">Paidly</header>
+        <header className="text-2xl font-bold font-heading"><Link href="/">Duebook</Link></header>
         <div className="flex flex-1 flex-col justify-center gap-4">
           <p className="text-4xl md:text-5xl font-bold font-heading">Know who owes you, and since when.</p>
           <p className="text-slate-300 text-lg">Clients and invoices for freelancers.</p>
